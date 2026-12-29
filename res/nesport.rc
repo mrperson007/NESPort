@@ -1,0 +1,3 @@
+// rebuild with: x86_64-w64-mingw32-windres res/nesport.rc -O coff -o rsrc_windows_amd64.syso
+1 ICON "res/icon.ico"
+1 24 "res/nesport.manifest"

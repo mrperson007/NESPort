@@ -1,0 +1,17 @@
+/build/
+/nesport
+/nesport.exe
+__pycache__/
+*.exe
+
+# Never commit games, or anything made from one. The only .nes files here are the project's own test programs.
+*.nes
+!/tests/wide/roms/*.nes
+!/demo/demo.nes
+*.unf
+*.unif
+*.fds
+*.sav
+*.state
+* bug.txt
+* - Windows/

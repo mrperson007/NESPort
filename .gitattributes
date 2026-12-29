@@ -1,2 +1,13 @@
-# Auto detect text files and perform LF normalization
 * text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.go text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.s text eol=lf
+*.inc text eol=lf
+*.nes binary
+*.o binary
+*.syso binary
+*.ico binary
+*.png binary

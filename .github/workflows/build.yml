@@ -1,0 +1,38 @@
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: write   # to attach the zip to a release
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache: false
+      - run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64 zip
+      - name: Tests
+        run: go vet . && FUZZ_N=10 go test -timeout 30m .
+      - name: Build
+        run: bash scripts/build.sh windows
+      - name: Translate the demo and run it
+        run: |
+          bash scripts/build.sh linux
+          build/linux/nesport -title Demo -o /tmp/demo demo/demo.nes
+          NESPORT_WIDE=85 /tmp/demo/Demo.exe --explore 600 /tmp/report
+          grep "frames 600 done 1" /tmp/report
+      - uses: actions/upload-artifact@v7
+        with:
+          name: NESPort-windows
+          path: build/NESPort-windows.zip
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: gh release create "$GITHUB_REF_NAME" build/NESPort-windows.zip --title "NESPort $GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
